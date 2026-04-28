@@ -1,0 +1,12 @@
+# Projeto em escopo principal: Gerador de senha CLI.
+# O nucleo da aplicacao (`apps/main.py`) usa apenas biblioteca padrao do Python.
+#
+# Requisito:
+#   Python 3.10+
+#
+# Como preparar ambiente (opcional):
+#   python -m venv .venv
+#   .\.venv\Scripts\Activate.ps1   # Windows PowerShell
+#   python -m pip install --upgrade pip
+#
+# Nao ha dependencias obrigatorias de terceiros para o escopo principal.

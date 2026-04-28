@@ -1,0 +1,40 @@
+# CONTEXT
+Atue como um Especialista em Segurança Ofensiva e Desenvolvedor Python. O objetivo é criar um gerador de senhas via CLI que não seja apenas aleatório, mas que cumpra requisitos rigorosos de entropia e política de senhas.
+
+# OBJECTIVE
+Criar o arquivo apps/main.py (ponto de entrada da CLI) utilizando argparse para a interface e o módulo secrets para geração criptograficamente segura. Execução: python apps/main.py [opções].
+
+# STYLE & TONE
+Código limpo (Clean Code), seguindo a PEP 8, com comentários técnicos e tom profissional.
+
+# RULES (Regras Estritas da Senha)
+
+Garantia de Composição: Se o usuário selecionar "números" e "símbolos", a senha FINAL deve obrigatoriamente conter pelo menos um número e pelo menos um símbolo (não apenas a probabilidade de tê-los).
+
+Entropia Mínima: O tamanho padrão deve ser 12. O script deve impedir senhas menores que 4 caracteres por segurança.
+
+Exclusão de Ambíguos: Deve haver uma opção para excluir caracteres visualmente semelhantes (ex: l, 1, I, o, 0, O).
+
+Tratamento de Erros: Se o usuário desativar todos os tipos de caracteres, o programa deve exibir uma mensagem de erro clara em vez de quebrar.
+
+# CHAIN OF THOUGHT
+O algoritmo deve seguir este fluxo:
+
+Analisar os argumentos da CLI.
+
+Validar se pelo menos um conjunto de caracteres foi selecionado.
+
+Criar uma lista 'obrigatória' (um de cada tipo selecionado).
+
+Preencher o restante do comprimento com uma mistura aleatória de todos os pools permitidos.
+
+Embaralhar (Shuffle) a lista final usando secrets.SystemRandom().shuffle() para que os caracteres obrigatórios não fiquem sempre no início.
+
+# FEW-SHOT
+
+Input: --length 8 --no-digits -> Output: A!b@c#De (Garante letras e símbolos, sem números).
+
+Input: --length 12 --exclude-ambiguous -> Output: pY7hcS92tR4x (Sem 1, l, 0, O).
+
+# RESPONSE
+Gere o código Python completo, modularizado em funções, e explique como os requisitos de segurança e composição foram implementados no código.
